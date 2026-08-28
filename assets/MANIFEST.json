@@ -1,0 +1,15 @@
+{
+  "game": "war-stormfront",
+  "title": "STORMFRONT · 前线风暴",
+  "budget": { "heroMaxTris": 8000, "heroMaxBytes": 2000000, "total3dMaxBytes": 15000000 },
+  "notes": "Formal meshes: procedural stylized + future CC0 GLB slots. No AI formal mesh.",
+  "assets": [
+    { "id": "assault-rifle", "path": "3d/weapons/assault_rifle.glb", "source": "Kenney Blaster Kit blaster-g", "license": "CC0" },
+    { "id": "rifle-anims", "path": "3d/animations/*.fbx", "source": "Mixamo via webaverse/hologyengine", "license": "Mixamo free use" }
+  ],
+  "wanted": [
+    { "id": "soldier-pack", "keywords": "Kenney character pack low poly", "priority": "P1" },
+    { "id": "nature-kit", "keywords": "Kenney nature kit trees", "priority": "P1" },
+    { "id": "sfx-impact", "keywords": "Kenney impact sounds CC0", "priority": "P1" }
+  ]
+}

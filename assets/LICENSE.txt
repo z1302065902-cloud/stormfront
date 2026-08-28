@@ -1,0 +1,11 @@
+
+Poly Haven CC0: fir_sapling, boulder_01, aerial_grass_rock, rocky_terrain, snow_02, sand_01, HDRIs, foliage textures, coast_rocks_01
+
+Kenney Blaster Kit (CC0) — assault_rifle.glb (blaster-g) — https://kenney.nl/assets/blaster-kit
+
+Mixamo rifle animations (Adobe Mixamo, free for games) — Rifle Idle / Walk / Run / Aim Idle FBX
+  sourced from open game repos (webaverse/app, hologyengine/starter-third-person-shooter)
+
+Characters: hero_soldier.glb / operator_female.glb — optimized from project character pack (skinned humanoids).
+
+Soldier.glb / Xbot.glb — from three.js examples (Mixamo-based military / humanoid).

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>STORMFRONT · 前线风暴</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-9-dlK7-U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXq9wSBV.css">
+  </head>
+  <body>
+    <canvas id="c" tabindex="0"></canvas>
+    <div id="hurt"></div>
+    <div id="cross">+</div>
+    <div id="toast"></div>
+
+    <section id="screen-menu" class="panel">
+      <div class="brand">
+        <p class="eyebrow">SOLO WAR CAMPAIGN</p>
+        <h1>STORMFRONT</h1>
+        <p class="sub">前线风暴 · 15 作战 · 5 干员 · 真实地貌战场</p>
+        <div class="demo-badge hidden" id="demo-badge">免费试玩 · 前 2 关 · 完整版 $1 / 爱发电</div>
+      </div>
+      <div id="hero-grid" class="hero-grid"></div>
+      <p class="hint">移动端：左摇杆 · 右滑瞄准 · 开火键 · R 换弹 / 跳</p>
+      <p class="hint muted">桌面：WASD · 鼠标 · 1–4 切枪/手雷 · Esc 暂停 · M 静音</p>
+      <div class="menu-actions">
+        <button type="button" id="btn-tutorial" class="primary">30 秒新兵集训</button>
+        <button type="button" id="btn-levels" class="ghost">关卡选择</button>
+        <button type="button" id="btn-shop" class="ghost">涂装军械库</button>
+      </div>
+      <p id="menu-meta" class="muted meta-line"></p>
+    </section>
+
+    <section id="screen-hud" class="hidden">
+      <div class="top">
+        <div>
+          <div id="hud-op">OP-01</div>
+          <div id="hud-goal" class="muted"></div>
+        </div>
+        <div class="right">
+          <div>战绩 <span id="hud-score">0</span></div>
+          <div id="hud-wave">敌 0</div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="hp">
+          <div id="hp-fill"></div>
+          <span id="hp-text">100</span>
+        </div>
+        <div class="ammo">
+          <div id="ammo-name">武器</div>
+          <div class="mag"><span id="ammo-mag">30</span><small>/<span id="ammo-res">120</span></small></div>
+          <div id="ammo-type" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-clear" class="panel hidden">
+      <h2 id="clear-title">作战完成</h2>
+      <p id="clear-score"></p>
+      <p id="clear-next" class="muted"></p>
+      <button type="button" id="btn-share" class="primary">分享战报图</button>
+      <button type="button" id="btn-next" class="primary">下一关</button>
+      <button type="button" id="btn-menu" class="ghost">返回主菜单</button>
+    </section>
+
+    <section id="screen-dead" class="panel hidden">
+      <h2>干员倒下</h2>
+      <p class="muted">重整装具，再次突入。</p>
+      <button type="button" id="btn-retry" class="primary">重新突入</button>
+      <button type="button" id="btn-menu2" class="ghost">返回主菜单</button>
+    </section>
+
+    <section id="screen-win" class="panel hidden">
+      <h2>深空已沉默</h2>
+      <p id="win-score"></p>
+      <p class="muted">十五道防线全部肃清。</p>
+      <button type="button" class="ghost" onclick="location.reload()">再启战役</button>
+    </section>
+
+    <section id="screen-pause" class="panel hidden">
+      <h2>作战暂停</h2>
+      <p class="muted">Esc 继续 · M 静音</p>
+      <label class="set-row">音量 <input id="set-vol" type="range" min="0" max="100" value="35" /></label>
+      <label class="set-row">灵敏度 <input id="set-sens" type="range" min="0.4" max="2" step="0.1" value="1" /></label>
+      <label class="set-row"><input id="set-mute" type="checkbox" /> 静音</label>
+      <button type="button" id="btn-resume" class="primary">继续突入</button>
+      <button type="button" id="btn-pause-menu" class="ghost">返回主菜单</button>
+    </section>
+
+    <section id="screen-levels" class="panel hidden">
+      <h2>作战地图</h2>
+      <div id="level-grid" class="level-grid"></div>
+      <button type="button" class="ghost" id="btn-levels-back">返回</button>
+    </section>
+
+    <section id="screen-shop" class="panel hidden">
+      <h2>涂装军械库</h2>
+      <p id="shop-coins" class="muted">补给点 0</p>
+      <div id="shop-grid" class="shop-grid"></div>
+      <p class="muted shop-note">完整版：itch $1 下载 / 爱发电赞助。高级涂装购后解锁（测试可 <code>?premium=1</code> 或 <code>?full=1</code>）</p>
+      <a class="primary" id="btn-itch" href="https://zsy2026.itch.io/stormfront/purchase" target="_blank" rel="noopener">Buy · itch.io $1</a>
+      <a class="primary" id="btn-afdian" href="https://afdian.com/a/zsy2026" target="_blank" rel="noopener" style="margin-left:0.5rem">爱发电 · 国内</a>
+      <button type="button" class="ghost" id="btn-shop-back">返回</button>
+    </section>
+
+    <section id="screen-paywall" class="panel hidden">
+      <h2>解锁完整 STORMFRONT</h2>
+      <p id="paywall-msg" class="muted">试玩含前 2 关。购买后可玩全部 15 作战 · 5 干员 · 高级涂装。</p>
+      <a class="primary" id="pay-itch" href="https://zsy2026.itch.io/stormfront/purchase" target="_blank" rel="noopener">完整版 $1 · itch</a>
+      <a class="primary" id="pay-afdian" href="https://afdian.com/a/zsy2026" target="_blank" rel="noopener" style="margin-left:0.5rem">爱发电 · 国内</a>
+      <button type="button" class="ghost" id="btn-paywall-close" style="display:block;margin:1rem auto 0">返回菜单</button>
+    </section>
+
+    <div id="tut-timer" class="hidden">集训 30s</div>
+
+  </body>
+</html>
